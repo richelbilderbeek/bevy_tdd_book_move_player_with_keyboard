@@ -40,7 +40,7 @@ fn respond_to_keyboard(
     mut query: Query<(&mut Transform, &Player)>,
     input: Res<ButtonInput<KeyCode>>,
 ) {
-    let (mut transform, _) = query.single_mut();
+    let (mut transform, _) = query.single_mut().unwrap();
     use bevy::input::keyboard::KeyCode;
     if input.pressed(KeyCode::ArrowRight) {
         transform.translation.x += 1.0;
@@ -65,14 +65,14 @@ fn count_n_players(app: &mut App) -> usize {
 #[cfg(test)]
 fn get_player_coordinat(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     transform.translation.xy()
 }
 
 #[cfg(test)]
 fn get_player_size(app: &mut App) -> Vec2 {
     let mut query = app.world_mut().query::<(&Transform, &Player)>();
-    let (transform, _) = query.single(app.world());
+    let (transform, _) = query.single(app.world()).unwrap();
     transform.scale.xy()
 }
 
@@ -83,7 +83,7 @@ mod tests {
 
     #[test]
     fn test_can_create_app() {
-        create_app();
+        let _app = create_app();
     }
 
     #[test]
